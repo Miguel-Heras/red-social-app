@@ -1,0 +1,14 @@
+/node_modules
+/vendor
+.env
+.env.*
+phpunit.xml
+.git
+.gitignore
+/public/build
+/storage/framework/cache/*
+/storage/framework/sessions/*
+/storage/framework/views/*
+/storage/logs/*
+npm-debug.log
+yarn-error.log

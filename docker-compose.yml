@@ -1,0 +1,38 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: devconnect:latest
+    container_name: devconnect_app
+    restart: unless-stopped
+    ports:
+      - "8000:80"
+    environment:
+      # CRITICO: Aquí debes pegar la llave que generaste
+      APP_KEY: base64:OAu3XBN+hodn+q5CimyDESY1SYzna02e8l2L0feMNOQ=
+      APP_DEBUG: "true"  # Cambia a true para ver el error real si persiste
+      APP_ENV: local
+      DB_CONNECTION: mysql
+      DB_HOST: db        # Nombre del servicio de abajo
+      DB_PORT: 3306      # Puerto interno del contenedor
+      DB_DATABASE: red_social_db
+      DB_USERNAME: root
+      DB_PASSWORD: rootpassword
+    depends_on:
+      - db
+
+  db:
+    image: mysql:8.0
+    container_name: devconnect_db
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: red_social_db
+      MYSQL_ROOT_PASSWORD: rootpassword
+    ports:
+      - "3307:3306"     # Mapeo externo 3307 -> interno 3306
+    volumes:
+      - db_data:/var/lib/mysql
+
+volumes:
+  db_data:
